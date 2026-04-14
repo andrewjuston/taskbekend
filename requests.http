@@ -1,0 +1,88 @@
+### Tasks API - Test Requests
+### Use with VS Code REST Client extension or Postman
+
+@baseUrl = http://localhost:8080
+
+### Health Check
+GET {{baseUrl}}/health
+
+### CREATE - Add a new task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "task_title": "Complete project documentation",
+  "description": "Write comprehensive API documentation with examples",
+  "status": "in_progress",
+  "due_date": "2024-12-31"
+}
+
+### CREATE - Add another task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "task_title": "Review code changes",
+  "description": "Review pull requests from team members",
+  "status": "pending",
+  "due_date": "2024-12-28"
+}
+
+### CREATE - Add task without optional fields
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "task_title": "Buy office supplies",
+  "status": "pending"
+}
+
+### READ - Get all tasks
+GET {{baseUrl}}/tasks
+
+### READ - Get task by ID
+GET {{baseUrl}}/tasks/1
+
+### READ - Get another task by ID
+GET {{baseUrl}}/tasks/2
+
+### UPDATE - Update task status
+PUT {{baseUrl}}/tasks/1
+Content-Type: application/json
+
+{
+  "status": "completed"
+}
+
+### UPDATE - Update task with multiple fields
+PUT {{baseUrl}}/tasks/2
+Content-Type: application/json
+
+{
+  "task_title": "Review code changes and provide feedback",
+  "status": "in_progress",
+  "due_date": "2024-12-27"
+}
+
+### UPDATE - Update task description
+PUT {{baseUrl}}/tasks/1
+Content-Type: application/json
+
+{
+  "description": "Updated description with more details"
+}
+
+### DELETE - Delete task
+DELETE {{baseUrl}}/tasks/1
+
+### DELETE - Delete another task
+DELETE {{baseUrl}}/tasks/2
+
+### ERROR TEST - Invalid task ID (not found)
+GET {{baseUrl}}/tasks/999
+
+### ERROR TEST - Delete non-existent task
+DELETE {{baseUrl}}/tasks/999
+
+### ERROR TEST - Invalid ID format
+GET {{baseUrl}}/tasks/invalid
